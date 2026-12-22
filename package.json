@@ -1,0 +1,21 @@
+{
+  "name": "into-the-blue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "深蓝之境 · 海洋探索与科普网站",
+  "engines": { "node": "^20.19.0 || >=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "3.5.48",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.2",
+    "vite": "8.4.5"
+  }
+}
