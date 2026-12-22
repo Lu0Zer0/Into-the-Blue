@@ -1,33 +1,51 @@
 # 深蓝之境 · Into the Blue
 
-[项目仓库](https://gitee.com/luozer0/into-the-blue)　｜　Vue 3 + Vue Router + Vite　｜　课程小组项目
+Vue 3 + Vue Router + Vite　｜　[GitHub 仓库](https://github.com/Lu0Zer0/Into-the-Blue)　｜　[Gitee 课程仓库](https://gitee.com/luozer0/into-the-blue)
 
 《深蓝之境》是一座从海面延伸到海沟的线上海洋展厅。首页提供模拟下潜、实拍影像、科考手记和水下录音。六个独立栏目已预留入口，具体内容由各组员后续开发。
 
+[手机端长图](docs/mobile.jpg) · [电脑端长图](docs/desktop.jpg) · [下载 GitHub 源码 ZIP](https://github.com/Lu0Zer0/Into-the-Blue/archive/refs/heads/main.zip)
+
+<details>
+<summary>展开查看手机端首页</summary>
+
+<img src="docs/mobile.jpg" width="390" alt="深蓝之境手机端首页，依次展示海层封面、海深模拟、短片、手记和水下录音">
+
+</details>
+
+<details>
+<summary>展开查看电脑端首页</summary>
+
+![深蓝之境电脑端完整首页](docs/desktop.jpg)
+
+</details>
+
 ## 在 IntelliJ IDEA 中打开
 
-1. 完整解压 ZIP，保留隐藏的 `.git` 文件夹。用 **文件 → 打开** 选择含 `package.json` 的 `into-the-blue` 文件夹。
-2. 本地运行推荐 Node.js 24 LTS，自带 npm。第一次安装依赖需要联网。在 IDEA 的终端执行以下两条命令。
-3. 用浏览器打开终端打印的本地地址。停止开发服务可按 Ctrl+C。
+推荐使用 Node.js 24 LTS 和随附的 npm。准备继续协作或推送到 Gitee 时，优先使用 Git 克隆，以便保留提交历史。
+
+1. 在 IDEA 选择 **从版本控制获取**，粘贴 `https://github.com/Lu0Zer0/Into-the-Blue.git`，点击 **克隆**。已下载 ZIP 的同学也可完整解压，打开含 `package.json` 的文件夹。GitHub 自动生成的 ZIP 不包含 `.git`。
+2. 在项目根目录打开终端，依次运行以下两条命令，第一次安装依赖需要联网。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-生产构建使用 `npm run build`，构建完成后用 `npm run preview` 检查。网站使用哈希路由，刷新独立页面不需要额外服务器重写规则。直接双击源码中的 index.html 无法启动 Vue。
+打开终端打印的本地地址。停止开发服务可按 Ctrl+C。请从开发服务器访问页面，直接双击源码中的 index.html 无法启动 Vue。
 
-## 首次推送到 Gitee
+生产构建使用 `npm run build`，构建完成后用 `npm run preview` 检查。网站使用哈希路由，刷新独立页面不需要额外服务器重写规则。
 
-IDEA 版压缩包包含 Git 历史，解压后使用 IDEA 打开项目目录。在 **Git → 管理远程** 中检查 `origin` 为 `https://gitee.com/luozer0/into-the-blue.git`，再用 **Git → 推送** 将 `main` 推送到自己的仓库。首次推送按 IDEA 提示登录有写入权限的 Gitee 账号。也可在项目目录的终端执行以下操作。
+## 从 GitHub 同步到 Gitee
+
+从 GitHub 克隆后，`origin` 指向 GitHub。仓库负责人可以单独添加名为 `gitee` 的远程地址。先用 `git remote -v` 核对已有配置，添加操作只需执行一次。
 
 ```sh
-git status
-git remote -v
-git push -u origin main
+git remote add gitee https://gitee.com/luozer0/into-the-blue.git
+git push gitee main
 ```
 
-如果仓库已有其他人提交的内容，先获取远端分支、确认并合并改动，避免强制推送。若曾使用旧版 ZIP 修改过文件，保留原来的工程并合并个人改动。无需把压缩包本身上传到仓库。
+如果使用的是已配置 Gitee 的 IDEA 工程包，请直接在 IDEA 的 **Git → 管理远程** 中检查目标地址，再用 **Git → 推送**。首次推送按提示登录有写入权限的账号。若远端已有其他人的提交，先获取并合并改动，避免强制推送。
 
 ## 项目结构
 
@@ -60,7 +78,7 @@ git push -u origin main
 - **科考手记**　阅读三篇带有照片和出处的文章。点书签收藏，使用“已收藏”筛选。记录保存在当前浏览器的本地存储，未上传服务器。
 - **水下听音站**　点击播放或选择座头鲸、短吻真海豚、抹香鲸。可点击或拖动波形定位进度。录音与视频播放时自动关闭顶部的合成环境音。
 
-所有图片、影片和录音都在 `public/`，播放无需第三方视频服务。只有查看外部资料时才需要访问来源网站。IDEA 压缩包附带的“预览首页.html”位于项目文件夹旁边，引用相邻工程目录中的素材。它是打包时的静态快照，修改源码后请用开发服务器预览最新结果。
+所有图片、影片和录音都在 `public/`，播放无需第三方视频服务。只有查看外部资料时才需要访问来源网站。单独提供的 IDEA 压缩包附带的“预览首页.html”位于项目文件夹旁边，引用相邻工程目录中的素材。它是打包时的静态快照，修改源码后请用开发服务器预览最新结果。
 
 ## 小组成员与分工
 
