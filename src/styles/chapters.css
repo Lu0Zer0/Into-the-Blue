@@ -1,0 +1,30 @@
+.chapters {
+  --rule: #a1d5ed30;
+  --muted: #a6c3d4;
+  --gap: clamp(40px, 5vw, 90px);
+  background: #031929;
+}
+.chapters .container { width: min(88.6%, 1470px); margin: 0 auto }
+.chapters section { padding: clamp(66px, 6.6vw, 116px) 0; scroll-margin-top: 64px }
+.chapters .kicker {
+  font: 600 clamp(12px,.9vw,15px)/1.4 Arial,sans-serif; letter-spacing: .2em;
+  color: var(--aqua); display: flex; align-items: center; gap: 15px; text-transform: uppercase;
+}
+.chapters .kicker::before { content: ''; width: 36px; height: 2px; background: currentColor }
+.chapters h2 { font-size: clamp(34px,3.45vw,60px); line-height: 1.28; letter-spacing: .04em; margin: .28em 0 0 }
+.chapters .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: clamp(26px,2.7vw,55px); gap: 20px }
+.chapters .intro { font-size: clamp(15px,1.1vw,19px); line-height: 1.85; margin-top: 14px; color: #b6d3e1; letter-spacing: .04em }
+.chapters h3 { margin: 0 }
+.chapters .source { color: #91b3c7; font-size: 12px; line-height: 1.75 }
+.chapters .source a:hover { color: var(--aqua); text-decoration: underline; text-underline-offset: 4px }
+.chapters input[type=range] { cursor: pointer; margin: 0; width: 100%; accent-color: var(--aqua) }
+.chapters input:focus-visible { outline: 2px solid var(--aqua); outline-offset: 4px }
+@media(max-width: 840px) {
+  .chapters section { padding: 54px 0; scroll-margin-top: 53px }
+  .chapters .container { width: calc(100% - 2 * var(--edge)) }
+  .chapters .section-head { gap: 12px; flex-wrap: wrap }
+  .chapters .kicker { gap: 11px; letter-spacing: .16em }
+  .chapters .kicker::before { width: 26px }
+  .chapters h2 { font-size: clamp(28px,7.5vw,37px) }
+  .chapters .intro { font-size: 14px; line-height: 1.8; margin-top: 10px }
+}

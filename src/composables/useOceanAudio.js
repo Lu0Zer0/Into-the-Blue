@@ -1,4 +1,4 @@
-import { onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 
 // 用经过低通滤波的噪声和缓慢起伏的音量模拟水下环境，不请求外部音频。
 function makeSea(context) {
@@ -30,6 +30,18 @@ export function useOceanAudio() {
   const playing = ref(false)
   const message = ref('')
   let context, volume, timer
+  // 录音、短片、合成环境音共用一条听音通道。
+  function stopOthers(active) {
+    document.querySelectorAll('video, audio').forEach(player => {
+      if (player !== active) player.pause()
+    })
+  }
+  function onPlay(event) {
+    if (!(event.target instanceof HTMLMediaElement)) return
+    stopOthers(event.target)
+    if (playing.value) toggle()
+  }
+  onMounted(() => document.addEventListener('play', onPlay, true))
   async function toggle() {
     clearTimeout(timer)
     message.value = ''
@@ -39,7 +51,10 @@ export function useOceanAudio() {
         volume = makeSea(context)
       }
       const next = !playing.value
-      if (next) await context.resume()
+      if (next) {
+        stopOthers()
+        await context.resume()
+      }
       volume.setTargetAtTime(next ? 0.31 : 0, context.currentTime, 0.08)
       if (!next) timer = setTimeout(() => context.suspend(), 450)
       playing.value = next
@@ -51,6 +66,7 @@ export function useOceanAudio() {
   }
   onBeforeUnmount(() => {
     clearTimeout(timer)
+    document.removeEventListener('play', onPlay, true)
     context?.close()
   })
   return { playing, message, toggle }
