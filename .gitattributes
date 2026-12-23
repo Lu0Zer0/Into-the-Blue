@@ -5,3 +5,5 @@
 *.mp4 binary
 *.woff2 binary
 *.mp3 binary
+*.woff binary
+*.bin binary

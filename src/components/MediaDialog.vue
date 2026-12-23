@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { scenes } from '../data/scenes'
+import { scenes, photographs } from '../data/scenes'
 import ArrowIcon from './ArrowIcon.vue'
 import LightBox from './home/LightBox.vue'
 import PlayerIcon from './home/PlayerIcon.vue'
@@ -9,7 +9,7 @@ const emit = defineEmits(['select'])
 const modal = ref()
 const mode = ref('')
 const index = ref(0)
-const scene = computed(() => scenes[index.value])
+const scene = computed(() => photographs[index.value])
 const film = computed(() => scene.value.film)
 const base = import.meta.env.BASE_URL
 const failed = ref(false)
@@ -63,11 +63,20 @@ defineExpose({ open })
     <template v-else-if="mode === 'image'">
       <img :src="base + 'images/' + scene.file" :alt="scene.alt" />
       <div class="caption">
-        <div class="metadata">{{ scene.layer }} · {{ scene.from }}–{{ scene.to }} m 海层示意</div>
+        <div class="metadata">{{ scene.location }}</div>
         <h2>{{ scene.name }} <em>{{ scene.latin }}</em></h2>
         <p>{{ scene.fact }}</p>
-        <div class="credit">{{ scene.credit }}</div>
-        <button class="to-film" @click="play(0)"><PlayerIcon /> 播放相关短片《{{ film.title }}》</button>
+        <div class="credit">{{ scene.credit }}
+          <a :href="scene.original" target="_blank" rel="noopener">影像出处 ↗</a>
+          <a v-if="scene.license" :href="scene.licenseURL" target="_blank" rel="noopener">{{ scene.license }}</a>
+          <a :href="base + 'images/' + scene.file" target="_blank" rel="noopener">查看大图 ↗</a>
+        </div>
+        <button v-if="film" class="to-film" @click="play(0)"><PlayerIcon /> {{ index === 4 ? '同科近亲' : '实拍短片' }}《{{ film.title }}》</button>
+        <div class="controls">
+          <button @click="open('image', (index + photographs.length - 1) % photographs.length)"><ArrowIcon direction="left" /> 上一张</button>
+          <span>0{{ index + 1 }} / 0{{ photographs.length }}</span>
+          <button @click="open('image', (index + 1) % photographs.length)">下一张 <ArrowIcon /></button>
+        </div>
       </div>
     </template>
   </LightBox>
@@ -75,6 +84,7 @@ defineExpose({ open })
 
 <style scoped>
 video,img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #000; max-height: 56dvh }
+img { aspect-ratio:auto; height:clamp(210px,44svh,520px) }
 .caption { padding: clamp(18px,2vw,30px) clamp(18px,2.5vw,36px) 18px }
 .metadata { color: var(--aqua); font-size: 13px; letter-spacing: .05em }
 h2 { font-size: clamp(21px,2vw,28px); margin: 8px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px }
@@ -82,7 +92,7 @@ em { font: italic 17px Georgia, serif; color: #a8eaf4 }
 p { font-size: 15px; color: #daf1fa; line-height: 1.85 }
 .credit { margin-top: 10px; font: 13px/1.8 Arial, sans-serif; color: #95b5c9 }
 a { margin-left: 10px; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px }
-.controls,.to-film { margin-top: 18px; border-top: 1px solid #b3ddf32b; padding-top: 12px }
+.controls,.to-film { margin-top: 12px; border-top: 1px solid #b3ddf32b; padding-top: 12px }
 .controls,button { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 button { min-height: 40px; font-size: 15px }
 button:hover,a:hover,.to-film { color: var(--aqua) }

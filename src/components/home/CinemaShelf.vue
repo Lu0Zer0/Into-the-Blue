@@ -13,7 +13,7 @@ const poster = (film) => import.meta.env.BASE_URL + 'posters/' + film.file + '.j
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">02 &nbsp; Ocean Cinema</div>
+          <div class="kicker">03 &nbsp; Ocean Cinema</div>
           <h2 id="films-title">深蓝放映室</h2>
         </div>
         <p class="count">实拍精选 <span>/</span> 五部短片</p>

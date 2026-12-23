@@ -56,7 +56,7 @@ onBeforeUnmount(() => player.value.pause())
   <section id="sounds" aria-labelledby="sounds-title">
     <div class="container">
       <div class="station">
-        <div class="kicker">04 &nbsp; Ocean Sounds</div>
+        <div class="kicker">05 &nbsp; Ocean Sounds</div>
         <h2 id="sounds-title">水下听音站</h2>
         <div class="selector">
           <button v-for="(t, i) in tracks" :key="t.id" :aria-pressed="current === i" @click="play(i)">

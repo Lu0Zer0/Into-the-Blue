@@ -7,7 +7,7 @@ const emit = defineEmits(['dismiss'])
 async function open() {
   visible.value = true
   await nextTick()
-  modal.value.showModal()
+  if (!modal.value.open) modal.value.showModal()
   reset()
 }
 function reset() {

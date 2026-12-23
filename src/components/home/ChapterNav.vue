@@ -3,8 +3,8 @@ import { ref, onMounted, onBeforeUnmount } from 'vue'
 import ArrowIcon from '../ArrowIcon.vue'
 
 const chapters = [
-  ['depth', '模拟下潜'], ['cinema', '深蓝放映室'],
-  ['journal', '科考手记'], ['sounds', '水下听音站'],
+  ['depth', '海深实验'], ['terrain', '海沟地形'], ['cinema', '放映室'],
+  ['journal', '科考手记'], ['sounds', '听音站'],
 ]
 const current = ref('')
 let nodes
@@ -46,7 +46,7 @@ nav {
   position: sticky; top: 0; z-index: 4; background: #021524ed; backdrop-filter: blur(15px);
   border-block: 1px solid #addcf429;
 }
-.container { display: flex; align-items: center; gap: clamp(24px,5.5vw,108px) }
+.container { display: flex; align-items: center; gap: clamp(24px,4vw,108px) }
 button { position: relative; color: #ccdeea; font-size: 15px; letter-spacing: .06em; white-space: nowrap; height: 64px }
 button span { margin-right: 1em; font: 12px Arial; letter-spacing: .08em; opacity: .75 }
 button:hover,button[aria-current] { color: var(--aqua) }
@@ -54,7 +54,7 @@ button[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1p
 .back { margin-left: auto; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #8fc1d456; border-radius: 50% }
 @media(max-width: 840px) {
   .container { justify-content: space-between; gap: 0 }
-  button { font-size: clamp(12px,3.35vw,15px); letter-spacing: 0; height: 53px }
+  button { font-size: clamp(11px,3.18vw,15px); letter-spacing: 0; height: 53px }
   .back { margin: 0; width: 30px; height: 30px }
   button span { display: none }
 }

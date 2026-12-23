@@ -10,7 +10,7 @@
 </template>
 
 <style scoped>
-.brand { display: inline-flex; align-items: center; gap: .46em; white-space: nowrap; font-size: clamp(22px,1.72vw,36px); letter-spacing: .04em; font-weight: 700 }
+.brand { font-family:var(--serif); display: inline-flex; align-items: center; gap: .46em; white-space: nowrap; font-size: clamp(22px,1.72vw,36px); letter-spacing: .04em; font-weight: 700 }
 .brand svg { width: 2.32em }
 @media (max-width: 800px) { .brand { font-size: 20px } }
 @media (max-width: 350px) { .brand { font-size: 18px } }

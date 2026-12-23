@@ -22,7 +22,7 @@ function backToTop() {
     </div>
     <div class="credit">
       <span>深蓝之境 &nbsp; / &nbsp; INTO THE BLUE</span>
-      <span>影像与录音 &nbsp; NOAA · Wikimedia Commons &nbsp; / &nbsp; 下潜分镜与配乐由 AI 生成</span>
+      <span>实拍影像与科学数据 &nbsp; · &nbsp; 署名见各影像及图表 &nbsp; / &nbsp; 配乐由 AI 生成</span>
     </div>
   </footer>
 </template>

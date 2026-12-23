@@ -1,21 +1,20 @@
 <script setup>
-import { computed, inject, ref, watch } from 'vue'
+import { computed, inject, ref, watch, onBeforeUnmount } from 'vue'
 import { shots, end, formatDepth, pressureAt } from '../../data/descent'
-import { scenes } from '../../data/scenes'
 import { useDescent } from '../../composables/useDescent'
 import OceanSnow from './OceanSnow.vue'
 import ArrowIcon from '../ArrowIcon.vue'
 import PlayerIcon from './PlayerIcon.vue'
 
-const emit = defineEmits(['open', 'leave'])
+const emit = defineEmits(['open', 'leave', 'terrain'])
 const {
   runway, position, offset, current, depth, finished, automatic, reduce, stop, seek, toggle, startSwipe, endSwipe,
 } = useDescent(() => emit('leave', depth.value))
 const { playing, toggle: sound, message } = inject('oceanAudio')
 const base = import.meta.env.BASE_URL
 const shot = computed(() => shots[current.value])
-const subject = computed(() => scenes[current.value])
-const sceneTitle = computed(() => current.value ? shot.value.title : '阳光层')
+const subject = computed(() => shot.value.film)
+const sceneTitle = computed(() => shot.value.layer || shot.value.title)
 const hint = computed(() => finished.value ? '继续探索' : automatic.value ? '轻触暂停' : '滑动下潜')
 const submerged = computed(() => position.value > .15)
 const actionLabel = computed(() => {
@@ -37,9 +36,41 @@ function markReady(i) {
 }
 watch(current, i => { prepare(i); prepare(i - 1); if (i > 0) prepare(i + 1) }, { immediate: true })
 
+// 停在转场中途时，让当前照片重新清晰。只改变曝光的进度，滚动条和仪表留在原处。
+const bias = ref(0)
+const exposurePosition = computed(() => position.value + bias.value)
+let settleTimer, exposureFrame, fadingOut = false
+function fadeTo(target) {
+  cancelAnimationFrame(exposureFrame)
+  fadingOut = target === 0
+  if (target === bias.value) return
+  const start = performance.now()
+  const from = bias.value
+  function tick(now) {
+    const t = Math.max(0, Math.min(1, (now - start) / 380))
+    bias.value = from + (target - from) * t * t * (3 - 2 * t)
+    if (t < 1) exposureFrame = requestAnimationFrame(tick)
+  }
+  exposureFrame = requestAnimationFrame(tick)
+}
+watch(position, (value, previous) => {
+  clearTimeout(settleTimer)
+  if (reduce.value || Math.abs(value - previous) > .5) {
+    cancelAnimationFrame(exposureFrame)
+    bias.value = 0
+    if (reduce.value) return
+  }
+  if (!fadingOut) fadeTo(0)
+  if (Math.abs(offset.value) > .21) settleTimer = setTimeout(() => fadeTo(-offset.value), 210)
+})
+onBeforeUnmount(() => {
+  clearTimeout(settleTimer)
+  cancelAnimationFrame(exposureFrame)
+})
+
 // 海水沿视野向上掠过，先在下方显露下一幕。停在海层内时移除遮罩。
 function exposure(i) {
-  const delta = position.value - i
+  const delta = exposurePosition.value - i
   if (reduce.value || Math.abs(delta) >= .62) return { opacity: Number(current.value === i) }
   if (Math.abs(delta) <= .21) return { opacity: 1 }
   const t = (Math.abs(delta) - .21) / .41
@@ -64,20 +95,20 @@ function leave() {
          @touchstart.passive="startSwipe" @touchend.passive="endSwipe">
       <div class="ocean">
         <div v-for="i in loaded" :key="i" :class="['scene','scene-'+i]"
-             :style="[exposure(i), {'--focus': shots[i].focus}]">
-          <img :src="base+'images/'+shots[i].file" alt="" draggable="false" decoding="async"
-               :fetchpriority="i === current ? 'high' : 'low'" @load="markReady(i)" />
+             :style="exposure(i)">
+          <picture>
+            <source v-if="i===0" media="(max-width: 960px)" :srcset="base+'images/moorea-small.jpg'" />
+            <img :src="base+'images/'+shots[i].file" alt="" draggable="false" decoding="async"
+                 :fetchpriority="i === current ? 'high' : 'low'" @load="markReady(i)" />
+          </picture>
         </div>
         <div class="tint"></div>
-        <OceanSnow v-if="!reduce" :position="position" :reduce="reduce" />
-        <button v-if="subject" class="marker" :style="{ '--x': shot.x+'%', '--y': shot.y+'%' }"
-                :aria-label="'查看'+subject.name+'的资料'" @click="open('image')">
-          <span class="dot"></span>
-          <svg viewBox="0 0 112 40" fill="none" aria-hidden="true">
-            <path d="M0 0 42 31H112" stroke="currentColor" stroke-width="1.4"/>
-          </svg>
+        <OceanSnow v-if="!reduce" :position="position" :exposure="exposurePosition" />
+        <button class="marker"
+                :aria-label="'查看'+shot.name+'的资料'" @click="open('image')">
+          <span class="dot"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg></span>
           <span class="species" :key="current">
-            <strong>{{ subject.name }}</strong><em>{{ subject.latin }}</em>
+            <strong>{{ shot.name }}</strong><em>{{ shot.latin }}</em>
           </span>
         </button>
       </div>
@@ -107,10 +138,10 @@ function leave() {
           </button>
           <button v-if="subject" class="watch" @click="open('movie')">
             <span class="round"><PlayerIcon /></span>
-            观看短片
+            {{ current === 4 ? '近亲短片' : '实拍短片' }}
           </button>
-          <button v-else class="watch" @click="seek(0)">
-            <span class="round"><ArrowIcon direction="up"/></span>返回海面
+          <button v-else class="watch" @click="stop(); emit('terrain')">
+            <span class="round"><ArrowIcon /></span>海沟地形
           </button>
         </div>
       </div>
@@ -120,9 +151,9 @@ function leave() {
         <div class="ticks"></div>
         <div class="trail" :style="{height: position/end*100+'%'}"></div>
         <button v-for="(s,i) in shots" :key="s.file" :style="{top: i/end*100+'%'}"
-                :aria-label="'前往'+(scenes[i]?.layer || s.title)" :aria-current="i===current?'step':undefined"
+                :aria-label="'前往'+(s.layer || s.title)" :aria-current="i===current?'step':undefined"
                 @click="seek(i)">
-          <span>{{ scenes[i]?.layer || s.title }}</span>
+          <span>{{ s.layer || s.title }}</span>
         </button>
         <i :style="{top: position/end*100+'%'}"></i>
         <span class="scale-bottom">10,935 m</span>
@@ -134,8 +165,13 @@ function leave() {
                stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <path d="M1 5q3 3 7 0t7 0 7 0 6 0M1 11q3 3 7 0t7 0 7 0 6 0M15 17v14m-5-5 5 5 5-5"/>
           </svg>
-          <div><strong>{{ formatDepth(depth) }} <small>m</small></strong>
-            <span>≈ {{ formatDepth(Math.round(Number(pressureAt(depth))*10)/10) }} atm</span>
+          <div class="metres">
+            <span>模拟深度</span>
+            <strong>{{ formatDepth(depth) }} <small>m</small></strong>
+          </div>
+          <div class="pressure">
+            <span>{{ sceneTitle }}</span>
+            <strong>≈ {{ formatDepth(Number(pressureAt(depth))) }} atm</strong>
           </div>
         </div>
         <button class="scroll" @click="automatic ? stop() : finished ? leave() : seek(Math.min(end, current + 1))">
@@ -146,7 +182,7 @@ function leave() {
           </svg>
         </button>
         <div class="arrows">
-          <span class="progress" aria-live="polite">{{ sceneTitle }}</span>
+          <span class="progress" aria-live="polite"><span class="sr">{{ sceneTitle }}</span>0{{ current+1 }} <i></i> <small>06</small></span>
           <button :aria-label="current ? '上一海层' : '返回海面'" :disabled="position === 0" class="round" @click="seek(current - 1)"><ArrowIcon direction="up"/></button>
           <button :aria-label="current===end ? '进入海深实验' : '下一海层'" class="round" @click="seek(current+1)"><ArrowIcon direction="down"/></button>
         </div>

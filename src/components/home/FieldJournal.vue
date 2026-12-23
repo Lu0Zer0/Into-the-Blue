@@ -38,7 +38,7 @@ function next() {
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="kicker">03 &nbsp; Field Notes</div>
+          <div class="kicker">04 &nbsp; Field Notes</div>
           <h2 id="journal-title">科考手记</h2>
         </div>
         <div class="filter">
@@ -88,17 +88,17 @@ function next() {
 .filter { display: flex; gap: 8px }
 .filter button { color: #c1dae7; font-size: 14px; padding: 8px 18px; border: 1px solid transparent; border-radius: 22px }
 .filter [aria-pressed=true] { color: var(--aqua); border-color: #46cdd766; background: #0a3342 }
-.notes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(24px,2vw,40px) }
+.notes { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(24px,2vw,40px) }
 article { position: relative }
 .card { display: flex; flex-direction: column; text-align: left; width: 100%; height: 100% }
-.photo { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 15px; overflow: hidden; background: #082437 }
+.photo { display: block; width: 100%; aspect-ratio: 4/3; border-radius: 15px; overflow: hidden; background: #082437 }
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s }
 .save { position: absolute; top: 13px; right: 13px; width: 42px; height: 42px; display: grid; place-items: center; background: #01111fd4; border-radius: 50%; border: 1px solid #d4f2ff52 }
 .save[aria-pressed=true] svg { fill: var(--aqua); color: var(--aqua) }
 .tag { font-size: clamp(12px,1vw,15px); color: var(--aqua); letter-spacing: .04em }
 .card .tag { margin-top: 22px }
 b { margin: 0 6px; font-weight: 400; opacity: .5 }
-strong { font-size: clamp(19px,1.72vw,30px); margin: .48em 0 .42em; letter-spacing: .035em }
+strong { font-size: clamp(19px,1.4vw,27px); margin: .48em 0 .42em; letter-spacing: .035em }
 .description { font-size: clamp(14px,1.07vw,18px); color: #b7cfda; line-height: 1.85; margin-bottom: 1.1em }
 .more,.bottom button { color: #d5eeff; font-size: 15px; display: flex; align-items: center; gap: 10px; margin-top: auto }
 .more svg { transition: transform .25s }
@@ -113,7 +113,11 @@ button:hover,.card:hover .more,.empty button { color: var(--aqua) }
 .text p { margin: 1em 0; font-size: 16px; line-height: 2; color: #d6e6ef; text-align: justify }
 .bottom { border-top: 1px solid var(--rule); display: flex; justify-content: space-between; margin-top: 22px; padding-top: 14px }
 .bottom button { color: var(--aqua); min-height: 42px }
-@media(max-width: 840px) {
+@media(max-width: 1270px) {
+  .notes { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap:42px }
+  .photo { aspect-ratio: 16/9 }
+}
+@media(max-width: 670px) {
   .notes { grid-template-columns: 1fr; gap: 35px }
 
   strong { font-size: 22px }

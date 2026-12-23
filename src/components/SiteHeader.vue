@@ -53,8 +53,8 @@ function dismissMenu() {
 header {
   height: var(--bar); padding: 0 var(--edge); position: absolute; inset: 0 0 auto; z-index: 5;
   display: flex; gap: 5vw; align-items: center; justify-content: space-between;
-  background: linear-gradient(#00132160,#0013211f);
-  border-bottom: 1px solid #cee6f25e;
+  background: linear-gradient(#0013216b,transparent);
+  border-bottom: 1px solid #cee6f232;
 }
 nav { display: flex; flex: 1; align-self: stretch; justify-content: space-evenly; gap: 1.3vw }
 nav a {
@@ -63,7 +63,7 @@ nav a {
   letter-spacing: .06em; transition: color .2s; text-shadow: 0 1px 6px #002344;
 }
 nav a:after {
-  content: ''; position: absolute; right: -4px; left: -4px; bottom: -1px; height: 4px;
+  content: ''; position: absolute; right: -4px; left: -4px; bottom: -1px; height: 2px;
   background: var(--aqua); transform: scaleX(0); transition: transform .2s ease;
 }
 nav a.router-link-active:after { transform: scaleX(1) }

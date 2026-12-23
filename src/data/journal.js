@@ -35,4 +35,16 @@ export const entries = [
     ],
     source: noaa + 'deep-discoverer-imaging-yorktown-wreck/', credit: blue,
   },
+  {
+    id: 'anemone', alt: '潜水器舷窗外的泥质海底上，一只有柄海葵伸向水中',
+    location: '挑战者深渊', year: '2022', category: '舷窗观察',
+    title: '舷窗外的一株“花”', lead: '灯光扫过沉积物。一根细柄从海床上伸出来，顶端长着一圈触手。',
+    paragraphs: [
+      '沿着照片下方那道黑色的弧线向上看。那是潜水器的舷窗边缘，窗外的海底散布着小块碎屑。画面中央偏右，一只海葵从浅色的海床上探出身体。',
+      '2022 年 7 月 12 日，道恩·赖特和维克托·韦斯科沃乘“极限因子”号下潜到挑战者深渊。韦斯科沃拍下了这只有柄海葵。同一潜次，他还拍到了首页最后一幕中的海沟南壁。',
+      '在这样深的海底，阳光早已消失。看似花瓣的一圈结构是海葵捕食用的触手。照片能让我们辨认它的形态，却没有附上拍摄这一刻的具体深度。想知道它离海面有多远，还需要查对潜水器同步记录的时间和压力。',
+    ],
+    source: 'https://commons.wikimedia.org/wiki/File:Stalked_Anenome_on_Challenger_Deep_Dive_Dr_Dawn_Wright_and_Pilot_Victor_Vescovo_071222.jpg',
+    credit: 'Victor Vescovo · DSV Limiting Factor · CC0 1.0',
+  },
 ]

@@ -1,73 +1,83 @@
 .journey {
-  --gutter:clamp(28px,5.7vw,148px);
+  --gutter:clamp(26px,6.8vw,156px);
   --stage:max(560px,100svh);
-  position:relative; background:#000a16;
+  position:relative; background:#010c17;
 }
 .runway { height:clamp(1920px,420svh,5650px); pointer-events:none }
 .hero {
   position:sticky; top:0; height:var(--stage); overflow:hidden; isolation:isolate;
-  display:flex; align-items:center; background:radial-gradient(ellipse at top right,#073552,#011323 61%,#000c17);
+  display:flex; align-items:center; background:radial-gradient(ellipse at 64% 15%,#073552,#021627 56%,#000b16);
 }
-.ocean,.scene,.tint,.scene img { position:absolute; inset:0; width:100%; height:100% }
-.scene { pointer-events:none }
-.scene img { object-fit:cover; object-position:center 43%; user-select:none }
-.scene-1,.scene-2,.scene-4 { background:#000917 }
-:is(.scene-1,.scene-2,.scene-4) img {
-  left:auto; right:0; width:91%; mask-image:linear-gradient(90deg,transparent,#000 29%);
-}
-.scene-2 img { width:91%; right:6%; mask-image:linear-gradient(90deg, transparent,black 25%,black 92%,transparent); object-position:75% 18% }
-.scene-4 img { right:4%; width:86%; mask-image:linear-gradient(90deg,transparent,#000 24%,#000 94%,transparent) }
+.ocean,.scene,.tint,picture,img { position:absolute; inset:0; width:100%; height:100% }
+.scene { pointer-events:none; background:#010e19 }
+picture { left:auto; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 32%) }
+img { object-fit:cover; user-select:none }
+.scene-0 { background:linear-gradient(145deg,#0d475f,#08324f 30%,#042239 65%) }
+.scene-0 picture { width:79%; mask-image:linear-gradient(90deg,transparent,#000 34%) }
+.scene-0 img { object-position:54% 42% }
+.scene-1 { background:radial-gradient(ellipse at 20% 33%,#062837,#000410 80%) }
+.scene-1 picture { width:52%; right:4%; height:auto; top:49%; bottom:auto; translate:0 -50%; aspect-ratio:1.6; max-height:89%; mask-image:radial-gradient(ellipse 59% 59%,#000 61%,transparent),linear-gradient(transparent,#000 10%,#000 89%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 95%,transparent); mask-composite:intersect }
+.scene-1 img { object-fit:contain }
+.scene-2 { background:#000f2a }
+.scene-2 picture { width:64%; mask-image:linear-gradient(90deg,transparent,#000 18%) }
+.scene-2 img { object-position:25% center }
+.scene-3 picture { width:95%; height:88%; right:4%; top:6%; mask-image:radial-gradient(ellipse 40% 51% at 70% 50%,#000 66%,transparent) }
+.scene-3 img { object-position:76% center }
+.scene-4 picture { width:76%; right:-6%; top:50%; bottom:auto; translate:0 -50%; height:auto; aspect-ratio:2; mask-image:radial-gradient(ellipse 49% 51%,#000 40%,transparent 99%) }
+/* 论文图 2B 位于整版图高度的 23.9% 到 59.2%，原版图在资料窗中完整保留。 */
+.scene-4 img { height:auto; top:50%; translate:0 -41.5% }
+.scene-5 picture { width:59%; mask-image:linear-gradient(90deg,transparent,#000 38%) }
+.scene-5 img { object-position:48% 77% }
 .tint {
-  background:linear-gradient(90deg,#010d20bd,transparent 60%),
-    linear-gradient(0deg,#010f20dc,transparent 28%,transparent 78%,#01182e65);
+  background:linear-gradient(90deg,#001122a1,transparent 60%,#000f1f22 83%,#000f1f77),
+    linear-gradient(0deg,#000c1bf7,transparent 37%,transparent 74%,#000d1e88);
 }
 [data-shot="0"] .tint {
-  background:linear-gradient(90deg,#00132a7a,transparent 63%),
-    linear-gradient(0deg,#001022ce,transparent 29%,transparent 84%,#00142855);
+  background:linear-gradient(90deg,#00132280,transparent 55%,#01122300 80%,#01122341),
+    linear-gradient(0deg,#000e1df2,transparent 39%,transparent 78%,#000f2066);
 }
-.copy { position:relative; width:44%; margin:0 0 1vh var(--gutter); pointer-events:none }
-.story { transform:translateY(var(--drift)); animation:surface .65s both }
+.copy { position:relative; width:45%; margin:0 0 1vh var(--gutter); pointer-events:none }
+.story { transform:translateY(var(--drift)); animation:surface .64s both }
 .story > * { pointer-events:auto; width:fit-content }
 .eyebrow {
-  color:#d3fbff; display:flex; align-items:center; gap:1.12em; text-transform:uppercase;
-  font:500 clamp(15px,1.16vw,24px)/1.4 Arial,sans-serif; letter-spacing:.31em;
+  color:#b5fff5; display:flex; align-items:center; gap:1.2em; text-transform:uppercase;
+  font:500 clamp(13px,1.04vw,21px)/1.4 Arial,sans-serif; letter-spacing:.37em;
 }
-.eyebrow::before { content:''; height:2px; width:2.7em; background:var(--aqua) }
+.eyebrow::before { content:''; width:3.7em; height:1px; background:var(--aqua) }
 h1 {
-  font-size:clamp(66px,6.8vw,148px); font-weight:800; line-height:1.28;
-  letter-spacing:.095em; margin:.11em 0 .15em -.035em; text-shadow:0 3px 32px #000a1844;
+  font:700 clamp(72px,7.35vw,168px)/1.35 var(--serif);
+  letter-spacing:.09em; margin:.11em 0 .18em -.035em; text-shadow:0 4px 34px #00132666;
 }
-.terminal h1 { font-size:clamp(52px,5.32vw,116px); letter-spacing:.06em }
+.terminal h1 { font-size:clamp(56px,5.75vw,126px); letter-spacing:.065em }
 .copy p {
-  font-size:clamp(18px,1.46vw,32px); font-weight:400; letter-spacing:.07em; line-height:1.9;
-  text-shadow:0 1px 9px #000a1b; color:#e2f1fb; text-wrap:balance;
+  font-size:clamp(17px,1.32vw,28px); letter-spacing:.05em; line-height:1.86;
+  text-shadow:0 1px 8px #000d1c; color:#edf8ff; text-wrap:pretty;
 }
-.ctas { display:flex; align-items:center; gap:clamp(23px,2.5vw,56px); margin-top:clamp(34px,4.9vh,76px) }
+.ctas { display:flex; align-items:center; gap:clamp(28px,2.65vw,60px); margin-top:clamp(35px,5.2vh,80px) }
 .ctas>* { pointer-events:auto; white-space:nowrap }
-.primary { font-size:clamp(17px,1.29vw,25px); padding:0 1.75em }
+.primary { font-size:clamp(16px,1.24vw,25px); padding:0 1.68em; gap:.82em }
 .round {
-  width:clamp(42px,3.12vw,64px); aspect-ratio:1; border:1px solid #e0fbffb8; border-radius:50%;
+  width:clamp(44px,3.12vw,64px); aspect-ratio:1; border:1px solid #e0fbff90; border-radius:50%;
   display:grid; place-items:center; font-size:clamp(17px,1.28vw,26px); transition:background .25s,color .25s;
 }
-.watch { display:flex; align-items:center; gap:.8em; font-size:clamp(17px,1.28vw,26px); letter-spacing:.08em; font-weight:500 }
-.watch .round { background:#00243845; color:#fff }
+.watch { display:flex; align-items:center; gap:.75em; font-size:clamp(16px,1.18vw,26px); letter-spacing:.065em; font-weight:500 }
+.watch .round { background:#00243845; color:#fff; width:clamp(40px,2.94vw,56px) }
 .marker {
-  position:absolute; left:var(--x); top:var(--y); display:flex; align-items:flex-start;
-  color:white; text-align:left; padding:0 0 10px; filter:drop-shadow(0 1px 4px #000a);
+  position:absolute; left:64%; top:69%; display:flex; gap:1.02em; align-items:center;
+  color:white; text-align:left; padding:12px; filter:drop-shadow(0 1px 5px #001124b0);
 }
+:where(.hero[data-shot="3"]) .marker { top:75%; left:51% }
 .dot {
-  width:clamp(17px,1.3vw,25px); position:absolute; display:grid; place-items:center;
-  left:0; top:0; transform:translate(-50%,-50%); aspect-ratio:1; border:1px solid currentColor; border-radius:50%;
+  width:clamp(28px,2.15vw,44px); position:relative; display:grid; place-items:center;
+  aspect-ratio:1; border:1px solid #e8faffdb; border-radius:50%; background:#06213755;
+  transition:background .35s,transform .35s;
 }
-.dot::before,.dot::after { content:''; position:absolute; border-radius:50% }
-.dot::before { width:42%; aspect-ratio:1; background:currentColor; box-shadow:0 0 10px #aaffff }
-.dot::after { inset:-4px; border:1px solid; animation:ring 3.4s infinite }
-.marker svg { width:5.5vw; margin:.4vw .85vw 0 .5vw }
-.species { margin-top:-.42vw; white-space:nowrap; animation:surface .65s ease both }
-.species strong { display:block; font-size:clamp(16px,1.27vw,30px); letter-spacing:.1em }
-.species em { display:block; margin-top:.25em; font:italic clamp(13px,1.07vw,21px)/1.3 Georgia,serif }
+.dot::after { content:''; position:absolute; border-radius:50%; inset:-4px; border:1px solid; animation:ring 3.4s infinite }
+.species { white-space:nowrap; animation:surface .62s ease both }
+.species strong { display:block; font-size:clamp(16px,1.16vw,26px); font-weight:500; letter-spacing:.12em }
+.species em { display:block; margin-top:.25em; font:italic clamp(13px,1.01vw,21px)/1.3 Georgia,serif; color:#e5f3fb }
 @keyframes surface { from{opacity:.04;translate:0 13px} }
-@keyframes ring { 0%{transform:scale(.85);opacity:.95} 80%,to{transform:scale(1.95);opacity:0} }
+@keyframes ring { 0%{transform:scale(.85);opacity:.8} 80%,to{transform:scale(1.7);opacity:0} }
 .in-water {
   position:absolute; inset:0 var(--edge) auto; display:flex; align-items:center; gap:clamp(20px,2vw,40px);
   height:var(--bar); color:#f6fdff; animation:surface .4s ease;
@@ -108,17 +118,22 @@ h1 {
 .scale i { position:absolute; width:10px; aspect-ratio:1; transform:translate(-45%,-50%); background:#fff; border-radius:50%; box-shadow:0 0 5px 3px #2af9ff,0 0 20px 6px #00dad7a0; pointer-events:none }
 .trail { width:2px; background:var(--aqua); transform:translateX(-.5px) }
 .tools {
-  position:absolute; bottom:max(5%, env(safe-area-inset-bottom)); inset-inline:var(--edge);
+  position:absolute; bottom:max(5%, env(safe-area-inset-bottom)); inset-inline:var(--gutter);
   display:flex; align-items:center; justify-content:space-between; color:#f4fbff;
 }
-.instrument,.arrows { display:flex; align-items:center; gap:1em }
-.instrument { font:400 15px/1.1 Arial,sans-serif; font-variant-numeric:tabular-nums }
-.instrument svg { color:var(--aqua) }
-.instrument strong { font-size:clamp(25px,2vw,44px); font-weight:500; letter-spacing:.012em }
-.instrument small { font-size:.65em; color:var(--aqua) }
-.instrument span { display:block; margin-top:5px; color:#c4dce7; font-size:clamp(13px,1vw,20px); letter-spacing:.045em }
-.progress { letter-spacing:.12em; font-size:clamp(15px,1.15vw,24px); margin-right:.7em }
-.scroll { position:absolute; left:50%; translate:-50% 0; display:grid; justify-items:center; gap:.66em; letter-spacing:.1em; color:#d6edf4; font-size:clamp(13px,1vw,19px) }
+.instrument,.arrows,.progress { display:flex; align-items:center; gap:1em }
+.instrument { font:400 clamp(14px,1.1vw,21px)/1.2 Arial,sans-serif; font-variant-numeric:tabular-nums }
+.instrument svg { color:var(--aqua); width:1.72em; height:auto }
+.instrument strong { font-weight:400; white-space:nowrap }
+.metres strong { font-size:1.86em; line-height:1 }
+.instrument small { font-size:.68em; color:var(--aqua) }
+.instrument span { display:block; margin-bottom:6px; color:#b6d1de; font-size:.82em; letter-spacing:.11em }
+.pressure { padding-left:1.45em; margin-left:.4em; border-left:1px solid #abc9d14d }
+.pressure strong { font-size:1.03em; letter-spacing:.03em; line-height:1.75 }
+.progress { font:400 clamp(16px,1.3vw,23px)/1 Arial,sans-serif; margin-right:.72em; gap:.68em; letter-spacing:.06em }
+.progress small { color:#a9c1cc; font-size:.8em }
+.progress i { width:2.4em; height:1px; background:#a2becd98 }
+.scroll { position:absolute; left:50%; translate:-50% 0; display:grid; justify-items:center; gap:.7em; letter-spacing:.13em; color:#d6edf4; font-size:clamp(13px,1vw,19px) }
 .round:disabled { opacity:.44; pointer-events:none }
 .mobile-hint { display:none }
 .scroll svg { color:var(--aqua); animation:down 2.6s ease-in-out infinite }
@@ -127,127 +142,125 @@ h1 {
 .waterline i { display:block; height:100%; background:var(--aqua); transform-origin:left; box-shadow:0 0 12px #27fff4 }
 @media(hover:hover) {
  .watch:hover,.in-water button:hover,.marker:hover,.scroll:hover { color:var(--aqua) }
- .round:hover,.watch:hover .round { color:var(--ink); background:var(--aqua); border-color:var(--aqua) }
+ .round:hover,.watch:hover .round,.marker:hover .dot { color:var(--ink); background:var(--aqua); border-color:var(--aqua) }
+ .marker:hover .dot { transform:rotate(90deg) }
 }
 @media(max-width:1120px) {
   .scale { right:5% }
+  .journey { --gutter:5% }
   .marker { left:61% }
-  .marker svg { width:4.4vw }
   .copy { width:47% }
-  .copy h1 { font-size:7.1vw }
-  .terminal h1 { font-size:5.9vw }
-  .copy p { font-size:1.73vw }
+  .copy h1 { font-size:7.6vw }
+  .terminal h1 { font-size:6vw }
+  .copy p { font-size:1.65vw }
+  .scene-0 picture { width:76% }
+}
+@media(max-aspect-ratio:4/3) {
+  .scene-0 img { object-position:50% center }
+  .scene-3 picture { height:84%; top:6%; mask-image:radial-gradient(ellipse 42% 52% at 68% 50%,black 55%,transparent) }
+  .scene-3 img { object-position:79% 50% }
 }
 @media(min-aspect-ratio:2/1) {
-  .scene img { object-position:center 22% }
-  .scene-2 img { object-position:center 8% }
+ .scene-0 img { object-position:52% 50% }
+ .scene-3 img { object-fit:contain; object-position:80% center }
 }
-@media(max-aspect-ratio:3/2) {
-  .scene img { object-position:var(--focus) 46% }
-  .copy p { max-width:21em }
-  .scene-2 img { object-position:92% 40% }
-}
-@media(max-width:800px), (max-aspect-ratio:1/1) {
-  .journey { --stage:max(560px,100svh); --gutter:var(--edge) }
+@media(orientation:portrait), (aspect-ratio:1/1) {
+  .journey { --gutter:clamp(20px,6.1vw,58px) }
   .hero { display:block; background:#010f20 }
-  .ocean { height:69% }
-  .hero .scene img { width:100%; inset:0; object-position:var(--focus) center; mask-image:none }
+  .ocean { height:70% }
+  .hero picture { width:100%; height:100%; inset:0; translate:none; mask-image:none; max-height:none }
   .hero .scene { background:#010f20 }
-  .hero .scene:not(.scene-0) img { top:10%; height:89%; mask-image:linear-gradient(transparent,black 10%) }
-  .hero .scene:is(.scene-1,.scene-4) img {
-    width:150%; height:auto; max-height:82%; left:auto; right:0; top:47%; translate:0 -50%; object-fit:cover; object-position:97% center;
-    mask-image:linear-gradient(transparent,#000 17%,#000 80%,transparent);
-  }
-  .hero .scene.scene-4 img { right:-1%; width:151%; object-position:96% center }
-  .hero .scene-0 img { height:96%; object-position:90% 39% }
-  .hero .scene-3 img { object-position:83% center }
-  .hero .scene-2 img { object-position:99% center }
+  .hero .scene-0 picture { height:91% }
+  .scene-0 img { object-position:42% center }
+  .hero .scene-1 picture { width:min(98%,74svh); left:50%; height:auto; top:44%; translate:-50% -50%; mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-composite:intersect }
+  .scene-1 img { object-fit:contain }
+  .hero .scene-2 picture { height:85%; top:4%; mask-image:linear-gradient(transparent,#000 17%,#000 84%,transparent) }
+  .scene-2 img { object-position:31% 50% }
+  .hero .scene-3 picture { width:100%; height:min(67%,92vw); top:10%; mask-image:linear-gradient(transparent,#000 11%,#000 80%,transparent) }
+  .scene-3 img { object-position:94% center }
+  .hero .scene-4 picture { width:155%; left:-22%; top:45%; height:auto; translate:0 -50%; mask-image:linear-gradient(transparent,#000 18%,#000 76%,transparent) }
+  .hero .scene-5 img { object-position:38% 76% }
   .hero .tint {
-    background:linear-gradient(180deg,#0012247a,transparent 26%,transparent 53%,#010f20 94%),
-      linear-gradient(90deg,#00112a26,transparent 43%);
+    background:linear-gradient(180deg,#0012248c,transparent 26%,transparent 48%,#010f20 94%),
+      linear-gradient(90deg,#00112418,transparent 43%);
   }
-  .hero .marker { left:auto; right:var(--edge); top:auto; bottom:22%; padding:8px 0; align-items:center; gap:12px }
-  .dot { position:relative; transform:none; width:16px }
-  .species { margin:0 }
+  .hero .marker { left:auto; right:var(--gutter); top:auto; bottom:24%; padding:8px 0; gap:12px }
+  .dot { width:26px }
+  .dot svg { width:14px }
   .species strong { font-size:15px }
   .species em { font-size:13px }
-  .copy { position:absolute; margin:0; top:56%; left:var(--edge); right:var(--edge); width:auto }
-  .story { min-height:clamp(130px,19svh,230px) }
-  .eyebrow { font-size:clamp(12px,3.1vw,19px); gap:.9em; letter-spacing:.24em }
-  .copy h1 { font-size:min(15.7vw,7.6svh,90px); margin:.08em 0 .12em -.03em }
-  .terminal h1 { font-size:min(13.6vw,7.5svh,80px) }
-  .copy p { font-size:clamp(15px,3.92vw,23px); line-height:1.65; letter-spacing:.035em; max-width:25em; min-height:2em; text-wrap:pretty }
-  .ctas { gap:clamp(18px,6vw,35px); margin-top:1.3svh }
+  .copy { position:absolute; margin:0; top:55%; left:var(--gutter); right:var(--gutter); width:auto }
+  .story { min-height:clamp(132px,19.4svh,240px) }
+  .eyebrow { font-size:clamp(11px,3vw,16px); gap:1em; letter-spacing:.31em }
+  .copy h1 { font-size:min(16vw,7.9svh,108px); margin:.12em 0 .15em -.03em }
+  .terminal h1 { font-size:min(13.4vw,7.3svh,84px) }
+  .copy p { font-size:clamp(14px,3.78vw,22px); line-height:1.75; letter-spacing:.01em; text-wrap:pretty }
+  .ctas { gap:clamp(20px,6vw,35px); margin-top:1.3svh }
   .watch { font-size:16px; gap:.65em }
-  .primary { padding:0 1.4em; font-size:16px }
+  .primary { padding:0 1.35em; font-size:16px }
   .round { width:41px }
-  .watch .round { width:37px }
-  .tools { bottom:max(3.4%,env(safe-area-inset-bottom)) }
-  .instrument { gap:.75em }
-  .instrument strong { font-size:23px }
-  .instrument span { margin-top:4px; font-size:12px }
-  .instrument svg { width:22px }
-  .arrows { gap:12px }
+  .watch .round { width:36px }
+  .tools { bottom:max(3.6%,env(safe-area-inset-bottom)) }
+  .instrument { gap:.8em; font-size:13px }
+  .instrument span { font-size:12px }
+  .instrument svg { width:20px }
+  .pressure { padding-left:.96em; margin-left:.12em }
+  .arrows { gap:10px }
   .progress { font-size:14px; margin-right:.3em }
-  .scale,.marker svg,.desktop-hint,.progress { display:none }
-  .scroll { left:47%; font-size:13px; min-height:42px; align-content:center; gap:6px; white-space:nowrap }
+  .scale,.desktop-hint,.progress { display:none }
   .mobile-hint { display:block }
+  .scroll { left:56%; font-size:12px; min-height:44px; align-content:center; gap:6px; letter-spacing:.04em; white-space:nowrap }
   .scroll svg { width:15px; height:9px }
-  .in-water { gap:18px }
-  .in-water button { font-size:14px; letter-spacing:.015em; gap:.35em }
+  .in-water { gap:16px }
+  .in-water button { font-size:14px; letter-spacing:.015em; gap:.36em }
   .in-water button:last-of-type svg { display:none }
   .in-water svg { width:18px }
 }
-@media(max-width:400px) {
- .instrument svg { display:none }
- .in-water { gap:13px }
- .in-water button { font-size:13px }
- .primary { padding:0 1.15em }
- .ctas { gap:18px }
- .arrows { gap:10px }
- .copy p { font-size:14px }
+@media(orientation:portrait) and (max-width:530px) {
+  .instrument svg { display:none }
+  .in-water { gap:12px }
+  .in-water button { font-size:13px }
+  .instrument { font-size:12px; gap:.3em }
+  .pressure { padding-left:.7em }
+  .instrument span { font-size:11px }
+  .arrows { gap:8px }
+  .copy p { font-size:clamp(14px,3.6vw,17px) }
+  .scroll { left:60% }
+  .hero:not([data-shot="0"]) .scroll { display:none }
 }
 @media(orientation:portrait) and (max-height:760px) {
- .copy { top:53% }
- .story { min-height:clamp(122px,21svh,165px) }
- .ctas { margin-top:.8svh }
+ .copy { top:52.5% }
+ .story { min-height:clamp(119px,20svh,158px) }
+ .ctas { margin-top:1svh }
  .primary { min-height:44px }
- .tools { bottom:2.65% }
- .hero .marker { bottom:24% }
- .progress { font-size:13px }
+ .tools { bottom:2.75% }
+ .hero .marker { bottom:27% }
  .copy p { font-size:14px }
- .eyebrow { font-size:12px }
 }
-@media(max-width:350px) {
- .copy p { font-size:13px; letter-spacing:0 }
+@media(max-width:370px) {
+ .copy p { font-size:13px }
  .watch,.primary { font-size:14px }
  .arrows .round { width:37px }
- .progress { letter-spacing:.04em }
+ .scroll { display:none }
+ .ctas { gap:18px }
+ .in-water button { font-size:12px }
 }
-@media(orientation:landscape) and (max-height:560px), (orientation:landscape) and (max-width:800px) {
+@media(orientation:landscape) and (max-height:590px), (orientation:landscape) and (max-width:800px) {
  .journey { --stage:max(320px,100svh) }
- .hero { display:flex }
- .hero .ocean { height:100% }
- .hero .tint { background:linear-gradient(90deg,#001227b5,transparent 78%),linear-gradient(0deg,#010f20d9,transparent 30%) }
- .hero .scene img,.hero .scene:not(.scene-0) img,.hero .scene:is(.scene-1,.scene-4) img { width:100%;height:100%;max-height:none;translate:none;inset:0;object-fit:cover;object-position:center 34%;mask-image:none }
- .copy { position:relative; inset:auto; width:48%; margin-left:var(--edge); padding:40px 0 }
+ .copy { width:50%; margin-top:2vh }
  .copy h1 { font-size:min(7.2vw,13.5svh); margin:.04em 0 }
  .terminal h1 { font-size:min(6vw,12svh) }
- .story { min-height:0 }
  .copy p,.eyebrow { font-size:13px; line-height:1.55 }
  .ctas { margin-top:13px; gap:16px }
  .watch,.primary { font-size:14px }
  .primary { padding:0 1.1em; min-height:38px }
  .round,.watch .round { width:35px }
- .hero .marker { bottom:22%; top:auto; right:6%; left:auto; align-items:center; gap:10px }
- .hero .marker svg,.scale,.scroll { display:none }
- .dot { position:relative; transform:none; width:14px }
+ .hero .marker { bottom:22%; top:auto; right:6%; left:auto; gap:10px }
+ .scale,.scroll { display:none }
  .species strong { font-size:14px }
  .species em { font-size:12px }
  .tools { bottom:3% }
- .instrument { gap:.65em }
- .instrument strong { font-size:18px }
- .instrument span { margin-top:2px; font-size:11px }
- .instrument svg { width:21px }
- .progress { display:block; font-size:14px }
+ .instrument { font-size:11px }
+ .instrument span { margin-bottom:2px; font-size:10px }
+ .progress { font-size:14px }
 }

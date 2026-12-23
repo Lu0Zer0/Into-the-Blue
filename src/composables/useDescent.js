@@ -23,7 +23,9 @@ export function useDescent(onExit) {
   }
   function read() {
     const raw = (window.scrollY - origin) / step
-    position.value = raw >= end - .001 ? end : clamp(raw)
+    // 对齐整幕定位时，抵消 scrollY 取整造成的不到一个像素的误差。
+    const nearest = Math.round(raw)
+    position.value = clamp(Math.abs(raw - nearest) * step <= .6 ? nearest : raw)
     if (automatic.value && (finished.value || raw < 0)) stop()
   }
   function measure() {

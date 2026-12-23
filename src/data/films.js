@@ -31,7 +31,7 @@ export const films = {
   },
   snailfish: {
     file: 'alaska', title: '狮子鱼的海山栖地', place: '阿拉斯加湾 · 1,365 米', duration: '00:39',
-    note: '镜头跟随一尾狮子鱼游过丹森海山的岩石。它是海沟层封面中马里亚纳狮子鱼的同科近亲。这段影像拍摄于阿拉斯加湾。',
+    note: '镜头跟随一尾狮子鱼游过丹森海山的岩石。它是马里亚纳狮子鱼的同科近亲。海沟层的鱼群照片和这段影像拍摄于不同海域。',
     credit: 'NOAA Ocean Exploration, Seascape Alaska · 2023',
     sources: [{ label: '原片', url: noaa + 'deep-sea-snailfish/' }],
   },

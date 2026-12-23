@@ -9,6 +9,7 @@ import FieldJournal from '../components/home/FieldJournal.vue'
 import SoundStation from '../components/home/SoundStation.vue'
 import '../styles/chapters.css'
 
+import TrenchSurvey from '../components/home/TrenchSurvey.vue'
 const selected = ref(0)
 const lab = ref()
 const viewer = ref()
@@ -17,17 +18,18 @@ function leaveDive(depth) {
   jump('depth')
 }
 function jump(id) {
-  const direct = id === 'cover' || (id === 'depth' && document.getElementById(id).getBoundingClientRect().top > innerHeight * 1.5)
+  const direct = id === 'cover' || id === 'terrain' || (id === 'depth' && document.getElementById(id).getBoundingClientRect().top > innerHeight * 1.5)
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches
   document.getElementById(id).scrollIntoView({behavior: direct ? 'instant' : 'smooth'})
 }
 </script>
 
 <template>
-  <DiveJourney @open="(mode, i) => viewer.open(mode, i)" @leave="leaveDive"/>
+  <DiveJourney @terrain="jump('terrain')" @open="(mode, i) => viewer.open(mode, i)" @leave="leaveDive"/>
   <div class="chapters">
     <ChapterNav @jump="jump" />
     <DepthLab ref="lab" />
+    <div id="terrain"><TrenchSurvey /></div>
     <CinemaShelf :selected="selected" @play="viewer.open('movie', $event)" />
     <FieldJournal />
     <SoundStation />
