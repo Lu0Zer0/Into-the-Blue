@@ -1,11 +1,10 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { inject, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { sections } from '../router'
-import { useOceanAudio } from '../composables/useOceanAudio'
 import BrandLink from './BrandLink.vue'
 
-const { playing, message, toggle } = useOceanAudio()
+const { playing, message, toggle } = inject('oceanAudio')
 const open = ref(false)
 const menuToggle = ref(null)
 const route = useRoute()
@@ -24,15 +23,15 @@ function dismissMenu() {
           @focusout="!$event.currentTarget.contains($event.relatedTarget) && (open = false)">
     <BrandLink @click="open = false" />
     <div class="actions">
-      <button class="sound" role="switch" aria-label="环境音" :aria-checked="playing"
-              :title="playing ? '关闭环境音' : '开启环境音'" @click="toggle">
+      <button class="sound" role="switch" aria-label="配乐" :aria-checked="playing"
+              :title="playing ? '关闭配乐' : '开启配乐'" @click="toggle">
         <svg width="26" height="28" viewBox="0 0 26 28" fill="none" stroke="currentColor"
              stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
           <path v-for="(h, i) in [8,18,25,13,7,16]" :key="i"
                 :d="'M' + (2 + i * 4.4) + ' ' + (14 - h / 2) + 'v' + h"
                 :style="{ animationDelay: i * -0.33 + 's' }" />
         </svg>
-        <span>环境音</span><i aria-hidden="true"></i>
+        <span>海洋配乐</span><i aria-hidden="true"></i>
       </button>
       <span v-if="message" class="status" role="status">{{ message }}</span>
       <button ref="menuToggle" class="hamburger" :aria-expanded="open" aria-controls="main-nav"

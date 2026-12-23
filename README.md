@@ -2,14 +2,14 @@
 
 Vue 3 + Vue Router + Vite　｜　[GitHub 仓库](https://github.com/Lu0Zer0/Into-the-Blue)　｜　[Gitee 课程仓库](https://gitee.com/luozer0/into-the-blue)
 
-《深蓝之境》是一座从海面延伸到海沟的线上海洋展厅。首页提供模拟下潜、实拍影像、科考手记和水下录音。六个独立栏目已预留入口，具体内容由各组员后续开发。
+《深蓝之境》是一座从海面延伸到海沟的线上海洋展厅。从座头鲸游过的水面出发，跟随探照灯抵达 10,935 米深的挑战者深渊。首页提供滚动下潜、海深实验、五部独立实拍短片、科考手记和水下录音。六个独立栏目已预留入口，具体内容由各组员后续开发。
 
-[手机端长图](docs/mobile.jpg) · [电脑端长图](docs/desktop.jpg) · [下载 GitHub 源码 ZIP](https://github.com/Lu0Zer0/Into-the-Blue/archive/refs/heads/main.zip)
+[32 秒手机演示，有配乐](https://raw.githubusercontent.com/Lu0Zer0/Into-the-Blue/main/docs/descent.mp4) · [手机端长图](docs/mobile.jpg) · [电脑端长图](docs/desktop.jpg) · [下载 GitHub 源码 ZIP](https://github.com/Lu0Zer0/Into-the-Blue/archive/refs/heads/main.zip)
 
 <details>
 <summary>展开查看手机端首页</summary>
 
-<img src="docs/mobile.jpg" width="390" alt="深蓝之境手机端首页，依次展示海层封面、海深模拟、短片、手记和水下录音">
+<img src="docs/mobile.jpg" width="390" alt="深蓝之境手机端首页，依次展示海面场景、海深模拟、短片、手记和水下录音">
 
 </details>
 
@@ -51,18 +51,20 @@ git push gitee main
 
 - `src/App.vue` 放置公共导航、页面出口和页脚。
 - `src/router/index.js` 统一定义栏目名称和路径，顶栏与页脚均从此处读取。
-- `src/views/HomeView.vue` 和 `src/styles/home.css` 负责首页排版、切换和手势。
+- `src/views/HomeView.vue` 和 `src/styles/home.css` 负责首页结构和下潜场景排版。
+- `src/components/home/DiveJourney.vue` 负责分镜、标记和仪表，`OceanSnow.vue` 绘制光束与海雪。
+- `src/composables/useDescent.js` 处理滚动、自动播放、键盘和手势。`src/data/descent.js` 定义分镜、深度映射和压强估算。
 - `src/components/home/` 包含首页目录、下潜模拟器、片单、手记、听音站和共享弹窗。
 - `src/data/scenes.js` 记录首页的海层范围、图片和生物信息，每项引用 `films.js` 中相应的影片。科考文章在 `journal.js`，录音波形在 `waveforms.json`。
 - `src/components/` 包含导航、页脚、媒体弹窗和栏目占位组件。
-- `src/composables/useOceanAudio.js` 使用 Web Audio API 实时合成水下环境音，默认关闭。
-- `public/images/`、`public/media/` 放置本地素材。详见 [影像来源](docs/credits.md)。
+- `src/composables/useOceanAudio.js` 管理全站配乐并协调视频、录音播放。配乐默认关闭。
+- `public/images/`、`public/media/`、`public/sounds/` 放置本地素材。详见 [影像来源](docs/credits.md)。
 
 ## 页面与功能
 
 | 页面 | 地址 | 文件（位于 src/views） | 当前状态 |
 | --- | --- | --- | --- |
-| 首页 | `#/` | HomeView.vue | 五层封面、模拟下潜、五部短片、科考手记与收藏、鲸豚录音、环境音 |
+| 首页 | `#/` | HomeView.vue | 六幕下潜、海深实验、五部短片、科考手记与收藏、鲸豚录音、配乐 |
 | 深海探索 | `#/dive` | DiveView.vue | 预留 |
 | 生物图鉴 | `#/atlas` | AtlasView.vue | 预留 |
 | 海域地图 | `#/map` | MapView.vue | 预留 |
@@ -72,11 +74,13 @@ git push gitee main
 
 ### 首页使用说明
 
-- **海层封面**　点击左右按钮、按方向键或在手机上横向滑动切换五张封面。点击生物名称查看大图和科普说明。每张封面的“观看短片”加载不同的本地 MP4。按 Esc 或点右上角关闭弹窗。
-- **模拟下潜**　点击“开始下潜”定位到当前海层的示例深度。也可使用滑杆、键盘、海层按钮或两端的海深标签。潜水器、压强估算、光照及文字随深度变化。
+- **滚动下潜**　手机向上滑动或用鼠标向下滚动，水深和压强跟随画面变化。反向滚动即可上浮。点“开始下潜”自动播放约 30 秒，点“暂停下潜”或手动滚动随时接管。点顶栏声波图标可开启配乐。
+- **海层定位**　用屏幕右下角的箭头、键盘左右键或手机横向滑动切换场景。电脑端还可以点右侧标尺跳转。系统偏好“减少动态效果”时，主按钮逐幕切换，关闭海雪和淡入淡出。
+- **观察生物**　点击前五幕的生物标记查看资料。“观看短片”对应五个不同的本地 MP4。按 Esc 或点右上角关闭弹窗。下潜分镜采用 AI 生成的场景示意，水母与章鱼的详情中另附科考照片。
+- **海深实验**　途中点“跳过下潜”，或抵达海底后点“探索海深”，会把当前深度带入实验。可用滑杆、键盘或海层按钮改变深度，观察潜水器位置、光照与绝对压强估算值。海层按段展示，滚动距离与真实海深不成正比。
 - **深蓝放映室**　直接点片单播放，支持上一部、下一部及浏览器原生进度和全屏控制。座头鲸有原声，其他四部为无声版。鹦鹉螺为水族馆实拍，狮子鱼为同科近亲实拍。详见各片的片源链接及 [素材与授权](docs/credits.md)。
 - **科考手记**　阅读三篇带有照片和出处的文章。点书签收藏，使用“已收藏”筛选。记录保存在当前浏览器的本地存储，未上传服务器。
-- **水下听音站**　点击播放或选择座头鲸、短吻真海豚、抹香鲸。可点击或拖动波形定位进度。录音与视频播放时自动关闭顶部的合成环境音。
+- **水下听音站**　点击播放或选择座头鲸、短吻真海豚、抹香鲸。可点击或拖动波形定位进度。录音与视频播放时自动关闭首页配乐。
 
 所有图片、影片和录音都在 `public/`，播放无需第三方视频服务。只有查看外部资料时才需要访问来源网站。单独提供的 IDEA 压缩包附带的“预览首页.html”位于项目文件夹旁边，引用相邻工程目录中的素材。它是打包时的静态快照，修改源码后请用开发服务器预览最新结果。
 
@@ -86,7 +90,7 @@ git push gitee main
 
 | 姓名 | 学号 | 负责栏目 | 拟开发功能 | 实际贡献 |
 | --- | --- | --- | --- | --- |
-| 待填 | 待填 | 深海探索 | 滚动下潜、海层切换 | 待填 |
+| 待填 | 待填 | 深海探索 | 深海地貌对比、航次路线 | 待填 |
 | 待填 | 待填 | 生物图鉴 | 检索、筛选、详情 | 待填 |
 | 待填 | 待填 | 海域地图 | 地点及观测资料关联 | 待填 |
 | 待填 | 待填 | 探测科技 | 设备筛选与对比 | 待填 |

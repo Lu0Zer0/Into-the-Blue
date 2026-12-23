@@ -6,6 +6,9 @@
 | --- | --- | --- |
 | `public/images/whale.png` | 座头鲸 | AI 生成的首页视觉示意 |
 | `public/images/nautilus.png` | 鹦鹉螺 | AI 生成的首页视觉示意 |
+| `public/images/midnight.png` | 午夜层水母 | AI 生成的首页视觉示意 |
+| `public/images/abyss.png` | 小飞象章鱼 | AI 生成的首页视觉示意 |
+| `public/images/challenger.png` | 潜水器和挑战者深渊 | AI 生成的首页视觉示意，潜水器为艺术想象 |
 | `public/images/jelly.jpg` | NOAA Ocean Exploration, 2023 Shakedown + EXPRESS West Coast Exploration | [深海水母实拍](https://oceanexplorer.noaa.gov/multimedia/jellyfish/)，保留下载的原始照片 |
 | `public/images/dumbo.jpg` | NOAA Okeanos Explorer | [小飞象章鱼实拍](https://commons.wikimedia.org/wiki/File:Dumbo-hires.jpg)，文件页标注 PD-USGov-NOAA，保留原始照片 |
 | `public/images/snailfish.png` | 马里亚纳狮子鱼 | AI 生成的首页视觉示意 |
@@ -13,7 +16,7 @@
 
 [NOAA Ocean Exploration 使用说明](https://oceanexplorer.noaa.gov/faqs/) 说明网站资料除特殊标注外属于公有领域。再使用时请保留相关署名、来源和内嵌元数据。图像中的标识归相应机构所有，未获得其对本项目的背书。
 
-水下环境音由浏览器实时合成，不是现场录音。生物示意图仅用于首页氛围展示。
+首页配乐《下潜》（`public/sounds/descent.mp3`）为本项目使用 AI 生成的 32 秒器乐曲。手机演示 `docs/descent.mp4` 使用浏览器竖屏录制画面，配以同一首乐曲。生物示意图仅用于首页氛围展示。
 
 ## 实拍片单及播放预览帧
 
@@ -35,7 +38,7 @@ CC BY-SA 条款适用于上表标明的影像及其改编版本。重新发布�
 - `public/images/coral-garden.jpg` 来自 [Coral Garden](https://oceanexplorer.noaa.gov/multimedia/coral-garden/)，NOAA Ocean Exploration, 2025 Beyond the Blue。
 - `public/images/rov.jpg` 来自 [Deep Discoverer Imaging Yorktown Wreck](https://oceanexplorer.noaa.gov/multimedia/deep-discoverer-imaging-yorktown-wreck/)，NOAA Ocean Exploration, 2025 Beyond the Blue。
 - `public/images/whale.jpg` 是听音站背景，来自 [Humpback Whale underwater shot](https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg)，NOAA, modified by Jdforrester and Ed g2s，文件页标注 PD-USGov-NOAA。
-- `public/sounds/` 下的三段 MP3 均取自 [Sounds in the Ocean · Mammals](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals)，沿用原始录音，仅改文件名。按该站[引用表](https://www.fisheries.noaa.gov/s3/2023-06/SoundsPageCitations-2023-0.pdf)署名为 NOAA [National Oceanic and Atmospheric Administration]. NOAA Fisheries, NEFSC [Northeast Fisheries Science Center], Passive Acoustics Branch. 2023. Humpback Whale (`humpback.mp3`), Short-beaked Common Dolphin (`dolphin.mp3`), Sperm Whale (`sperm.mp3`)。
+- `public/sounds/` 下的三段鲸豚录音 均取自 [Sounds in the Ocean · Mammals](https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals)，沿用原始录音，仅改文件名。按该站[引用表](https://www.fisheries.noaa.gov/s3/2023-06/SoundsPageCitations-2023-0.pdf)署名为 NOAA [National Oceanic and Atmospheric Administration]. NOAA Fisheries, NEFSC [Northeast Fisheries Science Center], Passive Acoustics Branch. 2023. Humpback Whale (`humpback.mp3`), Short-beaked Common Dolphin (`dolphin.mp3`), Sperm Whale (`sperm.mp3`)。
 - `src/data/waveforms.json` 中的波形按每段录音等时长分成 162 组，从各组取绝对峰值后分别归一化，供定位播放使用。不同录音的显示高度不用于比较实际响度。
 
 ## 科普资料

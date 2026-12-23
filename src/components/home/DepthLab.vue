@@ -3,9 +3,9 @@ import { ref, computed } from 'vue'
 import { scenes } from '../../data/scenes'
 import DepthChart from './DepthChart.vue'
 
-const limit = 10935
+import { limit, pressureAt } from '../../data/descent'
 const depth = ref(3682)
-const zone = computed(() => scenes.findIndex(s => depth.value < s.to))
+const zone = computed(() => scenes.findIndex((s, i) => depth.value < s.to || i === scenes.length - 1))
 const samples = [40, 500, 3682, 5200, limit]
 const observations = [
   ['日光可达', '阳光能照进这片浅海。微小的浮游植物在此进行光合作用，它们养活了从浮游动物到大型鲸类的漫长食物链。'],
@@ -14,11 +14,11 @@ const observations = [
   ['终年黑暗', '深海平原延伸到这里。食物稀少，海参沿着沉积物表面缓缓移动，筛出从上方沉降下来的有机碎屑。'],
   ['终年黑暗', '进入狭长的海沟。马里亚纳海沟的挑战者深渊约深 10,935 米，压力超过海面的一千倍。即使在这样的极端环境里，仍能找到微生物。'],
 ]
-const pressure = computed(() => (1 + depth.value / 10.06).toFixed(1))
+const pressure = computed(() => pressureAt(depth.value))
 function sample(i) {
   depth.value = samples[i]
 }
-defineExpose({ sample })
+defineExpose({ setDepth: value => { depth.value = value } })
 </script>
 
 <template>

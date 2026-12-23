@@ -5,7 +5,7 @@ import BrandLink from './BrandLink.vue'
 
 function backToTop() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' })
+  window.scrollTo({ top: 0, behavior: reduce || document.getElementById('cover') ? 'instant' : 'smooth' })
 }
 </script>
 
@@ -22,7 +22,7 @@ function backToTop() {
     </div>
     <div class="credit">
       <span>深蓝之境 &nbsp; / &nbsp; INTO THE BLUE</span>
-      <span>影像与录音 &nbsp; NOAA · Wikimedia Commons &nbsp; / &nbsp; 部分封面为 AI 示意图</span>
+      <span>影像与录音 &nbsp; NOAA · Wikimedia Commons &nbsp; / &nbsp; 下潜分镜与配乐由 AI 生成</span>
     </div>
   </footer>
 </template>
