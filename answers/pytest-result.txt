@@ -1,0 +1,11 @@
+第 4–6 题执行记录。Edge 驱动初始化失败，未执行任何业务断言。登录页与大屏独立请求均返回 403 Domain forbidden。
+ERROR answers/04/20256030868+罗梓荣+test_modify_appointment.py::test_modify_appointment
+ERROR answers/05/20256030868+罗梓荣+test_assert_business.py::test_login_header
+ERROR answers/05/20256030868+罗梓荣+test_assert_business.py::test_login_inputs
+ERROR answers/05/20256030868+罗梓荣+test_assert_business.py::test_login_button
+ERROR answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_login_header
+ERROR answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_login_inputs
+ERROR answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_login_button
+ERROR answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_public_tv_screen
+========================= 1 warning, 8 errors in 0.60s =========================
+E   {'code': 65, 'message': 'error sending request for url (https://edgeupdates.microsoft.com/api/products/): client error (Connect): tunnel error: unsuccessful', 'driver_path': '', 'browser_path': ''}
