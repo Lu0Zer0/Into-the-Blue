@@ -1,0 +1,3 @@
+scope="module" 表示同一测试模块首次请求 browser 时创建实例，四条用例复用它，所以只打开一次浏览器。
+yield 前的代码在首次使用时执行，yield 将浏览器交给测试，模块内最后一条用例结束后执行 finally 中的 quit()。
+用 pytest -s 查看四次输出的实例 ID 是否一致。当前尚未在 Edge 实测。
