@@ -16,8 +16,13 @@ NOTE = "期末考核" + SUFFIX
 @pytest.fixture(scope="module")
 def browser():
     options = webdriver.EdgeOptions()
+    options.page_load_strategy = "none"
     options.add_argument("--disable-features=HttpsFirstBalancedMode")
     options.add_argument("--window-size=1440,960")
+    # 可选：复用已打开且未登录的本地测试窗口。
+    if address := os.getenv("QA_EDGE_ADDRESS"):
+        assert address.split(":")[0] in ("localhost", "127.0.0.1")
+        options.debugger_address = address
     driver = webdriver.Edge(options=options)
     try:
         yield driver
@@ -26,7 +31,7 @@ def browser():
 
 
 def test_modify_appointment(browser):
-    wait = WebDriverWait(browser, 60)
+    wait = WebDriverWait(browser, 150)
 
     def clickable(css):
         return wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, css)))
@@ -49,7 +54,7 @@ def test_modify_appointment(browser):
         return wait.until(unique_row, "未找到本人预约，请检查日期范围和姓名")
 
     browser.get(ROOT + "/login")
-    fields = wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, "input.el-input__inner"))
+    fields = WebDriverWait(browser, 600).until(lambda d: d.find_elements(By.CSS_SELECTOR, "input.el-input__inner"))
     assert len(fields) == 3
     fields[0].send_keys(os.getenv("DOCTOR_USER", "20256030868"))
     fields[1].send_keys(getpass.getpass("请输入课堂账号密码："))
@@ -87,7 +92,9 @@ def test_modify_appointment(browser):
     clickable(".el-dialog button.el-button--primary").click()
     wait.until(EC.invisibility_of_element(memo))
 
+    old_page = browser.find_element(By.TAG_NAME, "html")
     browser.refresh()
+    wait.until(EC.staleness_of(old_page))
     saved = find_appointment()
     actual = saved.find_element(By.CSS_SELECTOR, ".remark-cell").text.strip()
     assert actual == NOTE, f"保存后备注为 {actual!r}"
