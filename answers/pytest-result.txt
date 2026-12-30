@@ -1,0 +1,28 @@
+Edge 159.0.4402.72 · WebDriver 159.0.4402.72 · Linux 无头模式。第 4 题待人工验证码和本人预约。
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/Into-the-Blue
+collecting ... collected 3 items
+
+answers/05/20256030868+罗梓荣+test_assert_business.py::test_login_header PASSED
+answers/05/20256030868+罗梓荣+test_assert_business.py::test_login_inputs PASSED
+answers/05/20256030868+罗梓荣+test_assert_business.py::test_login_button PASSED
+
+============================== 3 passed in 19.43s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/Into-the-Blue
+collecting ... collected 4 items
+
+answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_login_header 139930043233968
+PASSED
+answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_login_inputs 139930043233968
+PASSED
+answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_login_button 139930043233968
+PASSED
+answers/06/20256030868+罗梓荣+test_fixture_reuse.py::test_public_tv_screen 139930043233968
+PASSED
+
+============================== 4 passed in 12.53s ==============================
